@@ -6,53 +6,15 @@ import PageHeader from '@/public/page-header-bg2.jpg';
 import { X, Plus, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CafeHeader from "../_components/CafeHeader/CafeHeader";
+import { useCartStore } from "@/store/cartStore";
 
 export default function PlaceOrder({ products }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [cartItems, setCartItems] = useState([]);
+  const { cartItems, addToCart, incrementItem, decrementItem, removeFromCart, totalItems, totalPrice } = useCartStore();
 
   const toggleCart = () => {
     setIsCartOpen(!isCartOpen);
   };
-
-  const addToCart = (product) => {
-    setCartItems((prevItems) => {
-      const existingItem = prevItems.find((item) => item._id === product._id);
-
-      if (existingItem) {
-        return prevItems.map((item) =>
-          item._id === product._id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      } else {
-        return [...prevItems, { ...product, quantity: 1 }];
-      }
-    });
-  };
-
-  const incrementItem = (productId) => {
-    setCartItems((prevItems) =>
-      prevItems.map((item) =>
-        item._id === productId ? { ...item, quantity: item.quantity + 1 } : item
-      )
-    );
-  };
-
-  const decrementItem = (productId) => {
-    setCartItems((prevItems) =>
-      prevItems
-        .map((item) =>
-          item._id === productId ? { ...item, quantity: item.quantity - 1 } : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
-
-  const removeFromCart = (productId) => {
-    setCartItems((prevItems) => prevItems.filter((item) => item._id !== productId));
-  };
-
-  const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
-  const totalPrice = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
 
   return (
     <div className="min-h-screen bg-white">
