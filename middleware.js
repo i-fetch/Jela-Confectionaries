@@ -5,14 +5,6 @@ export async function middleware(req) {
   const token = await getToken({ req });
   const url = req.nextUrl.clone();
   
-  // Redirect unauthenticated users to login
-  if (!token) {
-    if (url.pathname !== "/login" && url.pathname !== "/register") {
-      return NextResponse.redirect(new URL("/", req.url));
-    }
-    return NextResponse.next();
-  }
-
   const userRole = token.role; 
 
   // User restrictions: Can only access /cafestore
